@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>KATISI GROUP | Privacy Policy – Data Protection & User Rights</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F9FAFE;
+            color: #1A2C3E;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        :root {
+            --navy: #0A2647;
+            --navy-soft: #1E3A5F;
+            --gold: #C6A43F;
+            --gold-dark: #A8872E;
+            --teal: #2D8F7A;
+            --grey-bg: #F8F9FC;
+            --white: #FFFFFF;
+            --text-dark: #1A2C3E;
+            --text-medium: #5B6E8C;
+            --border: #EDF2F7;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--navy);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 42px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            transition: 0.2s;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--navy);
+        }
+
+        /* ========== PAGE HEADER ========== */
+        .page-header {
+            background: var(--white);
+            padding: 64px 0 48px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--navy);
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+
+        .page-header .subhead {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .page-header .effective-date {
+            font-size: 0.85rem;
+            color: var(--text-medium);
+            margin-top: 12px;
+        }
+
+        /* ========== PRIVACY CONTENT ========== */
+        .privacy-section {
+            padding: 60px 0 80px;
+            background: var(--white);
+        }
+
+        .privacy-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .privacy-block {
+            margin-bottom: 48px;
+        }
+
+        .privacy-block h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+            border-left: 4px solid var(--gold);
+            padding-left: 20px;
+        }
+
+        .privacy-block h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin: 20px 0 12px 0;
+        }
+
+        .privacy-block p {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            line-height: 1.65;
+            margin-bottom: 16px;
+        }
+
+        .privacy-block ul {
+            margin: 12px 0 16px 30px;
+        }
+
+        .privacy-block li {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .privacy-block li i {
+            color: var(--gold);
+            margin-right: 10px;
+            font-size: 0.8rem;
+        }
+
+        .info-box {
+            background: var(--grey-bg);
+            border-left: 4px solid var(--gold);
+            padding: 20px 28px;
+            border-radius: 16px;
+            margin: 24px 0;
+        }
+
+        .info-box p {
+            margin-bottom: 8px;
+        }
+
+        .info-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-privacy {
+            background: var(--grey-bg);
+            border-radius: 24px;
+            padding: 32px;
+            margin-top: 32px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .contact-privacy h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+
+        .contact-privacy p {
+            margin-bottom: 20px;
+            color: var(--text-medium);
+        }
+
+        .contact-privacy a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-privacy a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-privacy {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+            margin-top: 8px;
+        }
+
+        .btn-privacy:hover {
+            background: var(--gold-dark);
+            color: white;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--navy);
+            color: #CDD9ED;
+            padding: 48px 0 24px;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .footer-brand h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .footer-brand p {
+            font-size: 0.85rem;
+            color: #9AAEC5;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #E0E8F5;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-contact p {
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            color: #E0E8F5;
+        }
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 32px;
+    margin-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.75rem;
+    color: #9AAEC5;
+}
+
+.footer-bottom p {
+    margin: 4px 0; /* keeps everything evenly spaced */
+}
+
+.footer-bottom .credit {
+    font-size: 0.7rem;
+    opacity: 0.7;
+}
+
+.footer-bottom .support {
+    font-size: 0.7rem;
+    opacity: 0.85;
+}
+
+/* Fix link alignment */
+.footer-bottom a {
+    color: #D4A017;
+    text-decoration: none;
+    display: inline; /* keeps it aligned with text */
+}
+
+.footer-bottom a:hover {
+    text-decoration: underline;
+}
+
+        @media (max-width: 780px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                background: var(--white);
+                width: 75%;
+                height: calc(100vh - 70px);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 40px 28px;
+                gap: 28px;
+                box-shadow: 8px 0 28px rgba(0,0,0,0.08);
+                transition: left 0.3s ease;
+                z-index: 999;
+            }
+            .nav-links.active { left: 0; }
+            .menu-toggle { display: block; }
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 24px;
+            }
+            .footer-links { justify-content: center; }
+            .privacy-block ul { margin-left: 20px; }
+            .info-box { padding: 16px 20px; }
+            .contact-privacy { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">KATISI<span> GROUP</span></a>
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="subsidiaries.html">Subsidiaries</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="portfolio.html">Portfolio</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="support.html">Website Support</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <section class="page-header">
+        <div class="container">
+            <h1>Privacy Policy</h1>
+            <div class="subhead">How we collect, use, and protect your information</div>
+            <div class="effective-date">Effective date: 1 April 2026 | Last updated: 14 April 2026</div>
+        </div>
+    </section>
+
+    <div class="privacy-section">
+        <div class="container">
+            <div class="privacy-content">
+                <!-- 1. Introduction -->
+                <div class="privacy-block">
+                    <h2>1. Introduction</h2>
+                    <p>KATISI GROUP respects your privacy and is committed to protecting any personal information you share with us through our website. This Privacy Policy explains how we collect, use, and safeguard your data when you visit our site, submit inquiries, or engage with our services across construction, logistics, and investment funding.</p>
+                    <p>We operate as a responsible corporate entity and handle all personal data in accordance with applicable data protection laws. By using our website, you agree to the terms outlined in this policy.</p>
+                </div>
+
+                <!-- 2. Information We Collect -->
+                <div class="privacy-block">
+                    <h2>2. Information We Collect</h2>
+                    <p>We only collect personal information that you voluntarily provide to us. This typically occurs when you fill out a contact form, request a service, or communicate with our team. The types of information we may collect include:</p>
+                    <ul>
+                        <li><i class="fas fa-user"></i> Full name</li>
+                        <li><i class="fas fa-envelope"></i> Email address</li>
+                        <li><i class="fas fa-phone"></i> Phone number</li>
+                        <li><i class="fas fa-comment"></i> Messages submitted via contact forms</li>
+                        <li><i class="fas fa-building"></i> Company or organisation name (if provided)</li>
+                    </ul>
+                    <p>We do not collect sensitive personal data unless explicitly required for a specific service (e.g., tender submissions), and we will always request your consent beforehand.</p>
+                </div>
+
+                <!-- 3. How We Use Information -->
+                <div class="privacy-block">
+                    <h2>3. How We Use Your Information</h2>
+                    <p>KATISI GROUP uses the information you provide solely for legitimate business purposes, including:</p>
+                    <ul>
+                        <li><i class="fas fa-reply"></i> Responding to your inquiries and requests</li>
+                        <li><i class="fas fa-tools"></i> Providing construction, logistics, or funding services</li>
+                        <li><i class="fas fa-chart-line"></i> Communicating with clients, partners, and tender applicants</li>
+                        <li><i class="fas fa-file-signature"></i> Processing project bids or funding applications</li>
+                        <li><i class="fas fa-chart-simple"></i> Improving our website and user experience</li>
+                    </ul>
+                    <p>We never use your data for automated decision-making or profiling without your explicit consent.</p>
+                </div>
+
+                <!-- 4. Data Protection -->
+                <div class="privacy-block">
+                    <h2>4. Data Protection & Security</h2>
+                    <p>We take data security seriously. KATISI GROUP implements reasonable administrative, technical, and physical safeguards to protect your personal information from unauthorised access, disclosure, alteration, or destruction.</p>
+                    <div class="info-box">
+                        <p><i class="fas fa-shield-alt" style="color: var(--gold); margin-right: 8px;"></i> <strong>Our security measures include:</strong></p>
+                        <p>• Secure storage systems with restricted access<br>
+                        • Only authorised personnel can access your data<br>
+                        • Regular reviews of our security practices<br>
+                        • Encrypted communication where appropriate</p>
+                    </div>
+                    <p>While no online transmission is 100% secure, we continuously work to protect your information and follow industry best practices.</p>
+                </div>
+
+                <!-- 5. Sharing of Information -->
+                <div class="privacy-block">
+                    <h2>5. Sharing of Information</h2>
+                    <p>KATISI GROUP values your trust. We do not sell, rent, or trade your personal information to third parties for marketing purposes. We only share your data in the following limited circumstances:</p>
+                    <ul>
+                        <li><i class="fas fa-handshake"></i> <strong>Service delivery:</strong> With subsidiaries (Lady Katisi, Katisi Logistics, RIF) to fulfill your specific request.</li>
+                        <li><i class="fas fa-gavel"></i> <strong>Legal obligations:</strong> If required by law, regulation, or legal process.</li>
+                        <li><i class="fas fa-building"></i> <strong>Business partners:</strong> Only when necessary to complete a service you requested (e.g., tender submissions).</li>
+                    </ul>
+                    <p>Any third parties we work with are contractually bound to protect your data and use it only for the purposes we specify.</p>
+                </div>
+
+                <!-- 6. Cookies & Website Usage -->
+                <div class="privacy-block">
+                    <h2>6. Cookies & Website Usage</h2>
+                    <p>Our website may use basic cookies to enhance your browsing experience. Cookies are small text files stored on your device that help us understand how visitors interact with our site, improve performance, and remember your preferences.</p>
+                    <p>We do not use cookies for intrusive tracking or advertising. You can disable cookies in your browser settings at any time, though some features of our website may be affected.</p>
+                    <p><strong>Types of cookies we may use:</strong></p>
+                    <ul>
+                        <li><i class="fas fa-chart-simple"></i> Analytical cookies (to count visitors and page views)</li>
+                        <li><i class="fas fa-gear"></i> Functional cookies (to remember form selections)</li>
+                    </ul>
+                </div>
+
+                <!-- 7. User Rights -->
+                <div class="privacy-block">
+                    <h2>7. Your Rights</h2>
+                    <p>As a user of our website, you have certain rights regarding your personal information. KATISI GROUP respects these rights and will respond to all legitimate requests.</p>
+                    <ul>
+                        <li><i class="fas fa-eye"></i> <strong>Access:</strong> Request a copy of the personal data we hold about you.</li>
+                        <li><i class="fas fa-pen"></i> <strong>Correction:</strong> Ask us to correct inaccurate or incomplete information.</li>
+                        <li><i class="fas fa-trash"></i> <strong>Deletion:</strong> Request that we delete your personal data, subject to legal obligations.</li>
+                        <li><i class="fas fa-ban"></i> <strong>Objection:</strong> Object to certain types of data processing.</li>
+                    </ul>
+                    <p>To exercise any of these rights, please contact us using the information provided in the section below. We will respond within a reasonable timeframe, typically 30 days.</p>
+                </div>
+
+                <!-- 8. Contact Information -->
+                <div class="contact-privacy">
+                    <h3>Privacy-Related Inquiries</h3>
+                    <p>If you have any questions about this Privacy Policy, wish to access your data, or raise a concern, please reach out to our data protection contact:</p>
+                    <p><strong><i class="fas fa-envelope"></i> Email:</strong> <a href="mailto:katisigroupco@gmail.com">katisigroupco@gmail.com</a></p>
+                    <p><strong><i class="fas fa-phone"></i> Phone:</strong> +27 66 464 4144</p>
+                    <p><strong><i class="fas fa-building"></i> Address:</strong> Johannesburg, South Africa</p>
+                    <a href="contact.html" class="btn-privacy">Contact Our Privacy Team <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="privacy-block" style="margin-top: 20px;">
+                    <p style="font-size: 0.85rem; color: var(--text-medium); border-top: 1px solid var(--border); padding-top: 24px;">KATISI GROUP reserves the right to update this Privacy Policy from time to time. Any changes will be posted on this page with an updated "Last updated" date. We encourage you to review this policy periodically.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <h2>KATISI GROUP</h2>
+            <p>One Umbrella. Multiple Solutions.</p>
+        </div>
+        <div class="footer-links">
+           <a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="subsidiaries.html">Subsidiaries</a>
+<a href="services.html">Services</a>
+<a href="portfolio.html">Portfolio</a>
+<a href="contact.html">Contact</a>
+<a href="support.html">Website Support</a>
+<a href="privacy.html">Privacy Policy</a>
+        </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+    <p>© 2026 KATISI GROUP. All Rights Reserved.</p>
+    <p class="credit">Designed & Developed by Ronnie</p>
+    <p class="support">
+        Website Support: 
+        <a href="mailto:ronnie.techsupport@gmail.com">ronnie.techsupport@gmail.com</a>
+    </p>
+    </div>
+    </footer>
+
+<script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (menuToggle) {
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = menuToggle.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    }
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            const icon = menuToggle?.querySelector('i');
+            if (icon) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    });
+</script>
+</body>
+</html>

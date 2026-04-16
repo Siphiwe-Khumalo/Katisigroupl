@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>KATISI GROUP | Our Subsidiaries – Construction, Logistics, Investment Funding</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F9FAFE;
+            color: #1A2C3E;
+            line-height: 1.4;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* ========== BALANCED COLOR PALETTE (matches homepage) ========== */
+        :root {
+            --navy: #0A2647;
+            --gold: #C6A43F;
+            --gold-dark: #A8872E;
+            --teal: #2D8F7A;
+            --teal-light: #E6F4F0;
+            --grey-bg: #F8F9FC;
+            --white: #FFFFFF;
+            --text-dark: #1A2C3E;
+            --text-medium: #5B6E8C;
+            --border: #EDF2F7;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--navy);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 42px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            transition: 0.2s;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--navy);
+        }
+
+        /* ========== PAGE HEADER ========== */
+        .page-header {
+            background: var(--white);
+            padding: 64px 0 48px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--navy);
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+
+        .page-header .subhead {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .page-header .intro {
+            font-size: 1rem;
+            color: var(--text-medium);
+            max-width: 720px;
+            line-height: 1.5;
+        }
+
+        /* ========== SUBSIDIARIES SECTION ========== */
+        .subsidiaries-section {
+            padding: 80px 0;
+            background: var(--grey-bg);
+        }
+
+        .subsidiaries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 40px;
+        }
+
+        .sub-card {
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.25s ease;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .sub-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 32px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-header {
+            padding: 32px 32px 20px 32px;
+            border-bottom: 3px solid;
+        }
+
+        .construction-header {
+            border-bottom-color: var(--navy);
+        }
+        .logistics-header {
+            border-bottom-color: var(--teal);
+        }
+        .funding-header {
+            border-bottom-color: var(--gold);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .construction-icon { color: var(--navy); }
+        .logistics-icon { color: var(--teal); }
+        .funding-icon { color: var(--gold); }
+
+        .sub-card h2 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 6px;
+            letter-spacing: -0.01em;
+        }
+
+        .sub-card .focus {
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-medium);
+        }
+
+        .card-body {
+            padding: 24px 32px 32px 32px;
+            flex: 1;
+        }
+
+        .description {
+            color: var(--text-dark);
+            font-weight: 500;
+            margin-bottom: 24px;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        .services-list {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+
+        .services-list li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .services-list li:last-child {
+            border-bottom: none;
+        }
+
+        .services-list i {
+            width: 20px;
+            font-size: 0.85rem;
+            color: var(--gold);
+        }
+
+        .card-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: var(--white);
+            border: 1.5px solid var(--gold);
+            color: var(--gold);
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .card-btn:hover {
+            background-color: var(--gold);
+            color: white;
+        }
+
+        .card-btn:hover i {
+            transform: translateX(4px);
+        }
+
+        /* ========== TRUST STRIP ========== */
+        .trust-strip {
+            background: var(--white);
+            padding: 48px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .trust-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 32px;
+            text-align: center;
+        }
+
+        .trust-item {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .trust-item i {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .trust-item h4 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .trust-item p {
+            font-size: 0.8rem;
+            color: var(--text-medium);
+            font-weight: 500;
+        }
+
+        /* ========== CTA SECTION ========== */
+        .cta-section {
+            padding: 80px 0;
+            background: var(--grey-bg);
+        }
+
+        .cta-card {
+            background: var(--navy);
+            border-radius: 28px;
+            padding: 56px 48px;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-card h3 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .cta-card p {
+            font-size: 1rem;
+            opacity: 0.85;
+            margin-bottom: 32px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-btn {
+            background-color: var(--gold);
+            color: var(--navy);
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-weight: 800;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--gold-dark);
+            transform: scale(1.02);
+            color: white;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+    background: #F8F9FC;
+    border-top: 1px solid var(--border);
+    padding: 48px 0 24px;
+    margin-top: 0;
+}
+
+.footer-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.footer-brand h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+}
+
+.footer-brand h2 span {
+    color: var(--gold);
+}
+
+.footer-brand p {
+    font-size: 0.85rem;
+    color: var(--text-medium);
+}
+
+.footer-links {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: 0.2s;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.footer-contact p {
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    color: var(--text-dark);
+}
+
+.footer-contact p:first-child {
+    margin-top: 0;
+}
+.footer-bottom {
+    text-align: center;
+    padding-top: 32px;
+    margin-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.75rem;
+    color: #9AAEC5;
+}
+
+.footer-bottom p {
+    margin: 4px 0; /* keeps everything evenly spaced */
+}
+
+.footer-bottom .credit {
+    font-size: 0.7rem;
+    opacity: 0.7;
+}
+
+.footer-bottom .support {
+    font-size: 0.7rem;
+    opacity: 0.85;
+}
+
+/* Fix link alignment */
+.footer-bottom a {
+    color: #D4A017;
+    text-decoration: none;
+    display: inline; /* keeps it aligned with text */
+}
+
+.footer-bottom a:hover {
+    text-decoration: underline;
+}
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 900px) {
+            .page-header h1 { font-size: 2.2rem; }
+            .cta-card h3 { font-size: 1.6rem; }
+        }
+
+        @media (max-width: 780px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                background: var(--white);
+                width: 75%;
+                height: calc(100vh - 70px);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 40px 28px;
+                gap: 28px;
+                box-shadow: 8px 0 28px rgba(0, 0, 0, 0.08);
+                transition: left 0.3s ease;
+                z-index: 999;
+            }
+            .nav-links.active { left: 0; }
+            .menu-toggle { display: block; }
+            .subsidiaries-grid { grid-template-columns: 1fr; }
+            .card-header { padding: 28px 24px 16px 24px; }
+            .card-body { padding: 20px 24px 28px 24px; }
+            .cta-card { padding: 40px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">KATISI<span> GROUP</span></a>
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="subsidiaries.html">Subsidiaries</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="portfolio.html">Portfolio</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="support.html">Website Support</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Subsidiaries</h1>
+            <div class="subhead">Three divisions. One unified group.</div>
+            <div class="intro">KATISI GROUP operates through specialised companies delivering construction, logistics, and funding solutions. Each entity is structured to deliver excellence, compliance, and tender-ready performance.</div>
+        </div>
+    </section>
+
+    <section class="subsidiaries-section">
+        <div class="container">
+            <div class="subsidiaries-grid">
+                
+                <!-- LADY KATISI - Construction -->
+                <div class="sub-card">
+                    <div class="card-header construction-header">
+                        <div class="card-icon construction-icon"><i class="fas fa-hard-hat"></i></div>
+                        <h2>Lady Katisi</h2>
+                        <div class="focus">Supply & Construction</div>
+                    </div>
+                    <div class="card-body">
+                        <p class="description">A dedicated construction division providing building solutions, infrastructure development, and material supply services.</p>
+                        <ul class="services-list">
+                            <li><i class="fas fa-check-circle"></i> Building construction</li>
+                            <li><i class="fas fa-check-circle"></i> Renovations & refurbishments</li>
+                            <li><i class="fas fa-check-circle"></i> Material supply</li>
+                            <li><i class="fas fa-check-circle"></i> Tender project execution</li>
+                        </ul>
+                        <a href="construction.html" class="card-btn">Request Construction Services <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- KATISI LOGISTICS -->
+                <div class="sub-card">
+                    <div class="card-header logistics-header">
+                        <div class="card-icon logistics-icon"><i class="fas fa-truck-fast"></i></div>
+                        <h2>Katisi Logistics</h2>
+                        <div class="focus">Transport & Logistics</div>
+                    </div>
+                    <div class="card-body">
+                        <p class="description">A logistics division focused on reliable transport, delivery systems, and supply chain management.</p>
+                        <ul class="services-list">
+                            <li><i class="fas fa-check-circle"></i> Freight transport</li>
+                            <li><i class="fas fa-check-circle"></i> Delivery services</li>
+                            <li><i class="fas fa-check-circle"></i> Supply chain coordination</li>
+                            <li><i class="fas fa-check-circle"></i> Distribution solutions</li>
+                        </ul>
+                        <a href="logistics.html" class="card-btn">Request Logistics Support <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- ROSHAL INVESTMENT FUNDING (RIF) -->
+                <div class="sub-card">
+                    <div class="card-header funding-header">
+                        <div class="card-icon funding-icon"><i class="fas fa-chart-line"></i></div>
+                        <h2>Roshal Investment</h2>
+                        <div class="focus">Funding (RIF)</div>
+                    </div>
+                    <div class="card-body">
+                        <p class="description">A financial support division providing funding solutions for tenders, business growth, and project capital.</p>
+                        <ul class="services-list">
+                            <li><i class="fas fa-check-circle"></i> Tender financing</li>
+                            <li><i class="fas fa-check-circle"></i> Business funding support</li>
+                            <li><i class="fas fa-check-circle"></i> Investment facilitation</li>
+                            <li><i class="fas fa-check-circle"></i> Project financial backing</li>
+                        </ul>
+                        <a href="funding.html" class="card-btn">Apply for Funding <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="trust-strip">
+        <div class="container">
+            <div class="trust-grid">
+                <div class="trust-item"><i class="fas fa-shield-alt"></i><h4>Reliable</h4><p>Proven track record</p></div>
+                <div class="trust-item"><i class="fas fa-file-signature"></i><h4>Tender Ready</h4><p>Fully compliant</p></div>
+                <div class="trust-item"><i class="fas fa-chart-pie"></i><h4>Multi-sector Expertise</h4><p>Construction · Logistics · Funding</p></div>
+                <div class="trust-item"><i class="fas fa-boxes"></i><h4>End-to-End Solutions</h4><p>From planning to execution</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-card">
+                <h3>Need a reliable partner for your project or tender?</h3>
+                <p>Talk to our corporate team and get expert support across construction, logistics, or funding.</p>
+                <a href="contact.html" class="cta-btn">Contact KATISI GROUP <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+</main>
+<footer class="footer">
+    <div class="footer-container">
+        <!-- Brand -->
+        <div class="footer-brand">
+            <h2>KATISI GROUP</h2>
+            <p>One Umbrella. Multiple Solutions.</p>
+        </div>
+
+        <!-- Links -->
+        <div class="footer-links">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="subsidiaries.html">Subsidiaries</a>
+<a href="services.html">Services</a>
+<a href="portfolio.html">Portfolio</a>
+<a href="contact.html">Contact</a>
+<a href="support.html">Website Support</a>
+<a href="privacy.html">Privacy Policy</a>
+        </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+    <div class="footer-bottom">
+    <p>© 2026 KATISI GROUP. All Rights Reserved.</p>
+    <p class="credit">Designed & Developed by Ronnie</p>
+    <p class="support">
+        Website Support: 
+        <a href="mailto:ronnie.techsupport@gmail.com">ronnie.techsupport@gmail.com</a>
+    </p>
+    </div>
+</footer>
+<script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (menuToggle) {
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = menuToggle.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    }
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            const icon = menuToggle?.querySelector('i');
+            if (icon) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    });
+</script>
+</body>
+</html>

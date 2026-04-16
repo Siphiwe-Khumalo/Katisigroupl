@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>KATISI GROUP | Website Support & Technical Reporting</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F9FAFE;
+            color: #1A2C3E;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        :root {
+            --navy: #0A2647;
+            --navy-soft: #1E3A5F;
+            --gold: #C6A43F;
+            --gold-dark: #A8872E;
+            --teal: #2D8F7A;
+            --grey-bg: #F8F9FC;
+            --white: #FFFFFF;
+            --text-dark: #1A2C3E;
+            --text-medium: #5B6E8C;
+            --border: #EDF2F7;
+            --error: #DC2626;
+            --success: #10B981;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--navy);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 42px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            transition: 0.2s;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--navy);
+        }
+
+        /* ========== PAGE HEADER ========== */
+        .page-header {
+            background: var(--white);
+            padding: 64px 0 48px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-header h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: var(--navy);
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+
+        .page-header .subhead {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .page-header .intro {
+            font-size: 0.95rem;
+            color: var(--text-medium);
+            max-width: 700px;
+            line-height: 1.5;
+        }
+
+        /* ========== SUPPORT SECTION ========== */
+        .support-section {
+            padding: 60px 0 80px;
+            background: var(--white);
+        }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 20px;
+        }
+
+        /* Form Styles */
+        .support-form-card {
+            background: var(--white);
+            border-radius: 28px;
+            padding: 0;
+            border: 1px solid var(--border);
+        }
+
+        .form-header {
+            margin-bottom: 28px;
+        }
+
+        .form-header h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .form-header p {
+            color: var(--text-medium);
+            font-size: 0.85rem;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .form-group label .optional {
+            font-weight: 400;
+            color: var(--text-medium);
+            font-size: 0.75rem;
+        }
+
+        .form-group label span {
+            color: var(--gold);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            background: var(--white);
+            transition: all 0.2s;
+            color: var(--text-dark);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(198, 164, 63, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .btn-submit {
+            background: var(--gold);
+            color: var(--navy);
+            border: none;
+            padding: 14px 32px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            background: var(--gold-dark);
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .form-status {
+            margin-top: 20px;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-status.success {
+            background: #ECFDF5;
+            color: var(--success);
+            border: 1px solid #A7F3D0;
+            display: flex;
+        }
+
+        .form-status.error {
+            background: #FEF2F2;
+            color: var(--error);
+            border: 1px solid #FECACA;
+            display: flex;
+        }
+
+        /* Info Card */
+        .info-card {
+            background: var(--grey-bg);
+            border-radius: 28px;
+            padding: 32px;
+            border: 1px solid var(--border);
+        }
+
+        .info-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--white);
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.3rem;
+            border: 1px solid var(--border);
+        }
+
+        .info-content h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+
+        .info-content p,
+        .info-content a {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .info-content a:hover {
+            color: var(--gold);
+        }
+
+        .note-box {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 24px;
+            border-left: 4px solid var(--gold);
+        }
+
+        .note-box p {
+            font-size: 0.8rem;
+            color: var(--text-medium);
+            margin-bottom: 8px;
+        }
+
+        .note-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .note-box i {
+            color: var(--gold);
+            margin-right: 8px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--navy);
+            color: #CDD9ED;
+            padding: 48px 0 24px;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .footer-brand h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .footer-brand p {
+            font-size: 0.85rem;
+            color: #9AAEC5;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #E0E8F5;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-contact p {
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            color: #E0E8F5;
+        }
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 32px;
+    margin-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.75rem;
+    color: #9AAEC5;
+}
+
+.footer-bottom p {
+    margin: 4px 0; /* keeps everything evenly spaced */
+}
+
+.footer-bottom .credit {
+    font-size: 0.7rem;
+    opacity: 0.7;
+}
+
+.footer-bottom .support {
+    font-size: 0.7rem;
+    opacity: 0.85;
+}
+
+/* Fix link alignment */
+.footer-bottom a {
+    color: #D4A017;
+    text-decoration: none;
+    display: inline; /* keeps it aligned with text */
+}
+
+.footer-bottom a:hover {
+    text-decoration: underline;
+}
+
+        @media (max-width: 900px) {
+            .page-header h1 { font-size: 2rem; }
+            .support-grid { grid-template-columns: 1fr; gap: 40px; }
+            .support-section { padding: 40px 0 60px; }
+        }
+
+        @media (max-width: 780px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                background: var(--white);
+                width: 75%;
+                height: calc(100vh - 70px);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 40px 28px;
+                gap: 28px;
+                box-shadow: 8px 0 28px rgba(0,0,0,0.08);
+                transition: left 0.3s ease;
+                z-index: 999;
+            }
+            .nav-links.active { left: 0; }
+            .menu-toggle { display: block; }
+            .info-card { padding: 24px; }
+            .container { padding: 0 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">KATISI<span> GROUP</span></a>
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="subsidiaries.html">Subsidiaries</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="support.html" class="active">Website Support</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <section class="page-header">
+        <div class="container">
+            <h1>Website Support</h1>
+            <div class="subhead">Report an issue or suggest an improvement</div>
+            <div class="intro">A dedicated technical support channel for maintaining and improving the KATISI GROUP digital platform. Report bugs, broken links, form issues, or any technical feedback.</div>
+        </div>
+    </section>
+
+    <div class="support-section">
+        <div class="container">
+            <div class="support-grid">
+                <!-- Support Form -->
+                <div class="support-form-card">
+                <form id="supportForm" action="https://formspree.io/f/mpqkwwnd" method="POST">
+                        <div class="form-header">
+                            <h3>Report an issue</h3>
+                            <p>Please provide as much detail as possible to help us resolve the issue quickly.</p>
+                        </div>
+
+                        <!-- Full Name (optional) -->
+                        <div class="form-group">
+                            <label>Full Name <span class="optional">(optional)</span></label>
+                            <input type="text" name="name" placeholder="John Smith">
+                        </div>
+
+                        <!-- Email Address (required) -->
+                        <div class="form-group">
+                            <label>Email Address <span>*</span></label>
+                            <input type="email" name="email" required placeholder="you@example.com">
+                        </div>
+
+                        <!-- Issue Type Dropdown -->
+                        <div class="form-group">
+                            <label>Issue Type <span>*</span></label>
+                            <select name="issue_type" required>
+                                <option value="" disabled selected>Select issue category</option>
+                                <option value="Bug / Error">🐞 Bug / Error</option>
+                                <option value="Broken Link">🔗 Broken Link / Missing Page</option>
+                                <option value="Form Issue">📝 Form Submission Issue</option>
+                                <option value="Performance Issue">⚡ Performance / Slow Loading</option>
+                                <option value="Design / UI Issue">🎨 Design / UI Problem</option>
+                                <option value="General Feedback">💡 General Feedback / Suggestion</option>
+                            </select>
+                        </div>
+
+                        <!-- Page URL -->
+                        <div class="form-group">
+                            <label>Page URL where issue occurred <span class="optional">(optional)</span></label>
+                            <input type="url" name="page_url" placeholder="https://katisigroup.com/contact">
+                        </div>
+
+                        <!-- Description -->
+                        <div class="form-group">
+                            <label>Description of Issue <span>*</span></label>
+                            <textarea name="description" required placeholder="Please describe the issue in detail, including steps to reproduce if possible..."></textarea>
+                        </div>
+
+                        <!-- Honeypot -->
+                        <input type="text" name="_gotcha" style="display:none">
+                        <input type="hidden" name="_subject" value="New KATISI Website Inquiry">
+                        <!-- Redirect after success (optional) -->
+                        <input type="hidden" name="_next" value="https://katisigroup.com/support?success=true">
+
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-paper-plane"></i> Submit Report
+                        </button>
+
+                        <div id="formStatus" class="form-status"></div>
+                    </form>
+                </div>
+
+                <!-- Info Card -->
+                <div class="info-card">
+                    <h3>Technical Support</h3>
+                    
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="info-content">
+                            <h4>Technical Support Email</h4>
+                            <a href="mailto:ronnie.techsupport@gmail.com">ronnie.techsupport@gmail.com</a>
+                            <p style="font-size: 0.75rem; margin-top: 4px;">For website issues only</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fab fa-whatsapp"></i></div>
+                        <div class="info-content">
+                            <h4>WhatsApp Technical Support</h4>
+                            <a href="https://wa.me/27638776984?text=Hello%2C%20I%27d%20like%20to%20report%20a%20website%20issue." target="_blank">+27 63 877 6984</a>
+                            <p style="font-size: 0.75rem; margin-top: 4px;">Fastest response for urgent issues</p>
+                        </div>
+                    </div>
+
+                    <div class="note-box">
+                        <p><i class="fas fa-info-circle"></i> <strong>What this channel is for:</strong></p>
+                        <p>• Website bugs, errors, or broken links<br>
+                        • Form submission problems<br>
+                        • UI/UX improvement suggestions<br>
+                        • Performance or accessibility issues</p>
+                        <p style="margin-top: 12px;"><i class="fas fa-building"></i> <strong>For business inquiries</strong> (construction, logistics, funding), please use our <a href="contact.html" style="color: var(--gold);">main contact page</a>.</p>
+                    </div>
+
+                    <div class="note-box" style="margin-top: 16px; background: var(--white);">
+                        <p><i class="fas fa-clock"></i> <strong>Response time:</strong></p>
+                        <p>Technical reports are reviewed within 24-48 business hours. For critical website outages, please use WhatsApp for immediate notification.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <h2>KATISI GROUP</h2>
+            <p>One Umbrella. Multiple Solutions.</p>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="subsidiaries.html">Subsidiaries</a>
+<a href="services.html">Services</a>
+<a href="portfolio.html">Portfolio</a>
+<a href="contact.html">Contact</a>
+<a href="support.html">Website Support</a>
+<a href="privacy.html">Privacy Policy</a>
+        </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+    <p>© 2026 KATISI GROUP. All Rights Reserved.</p>
+    <p class="credit">Designed & Developed by Ronnie</p>
+    <p class="support">
+        Website Support: 
+        <a href="mailto:ronnie.techsupport@gmail.com">ronnie.techsupport@gmail.com</a>
+    </p>
+</div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (menuToggle) {
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = menuToggle.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    }
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            const icon = menuToggle?.querySelector('i');
+            if (icon) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    });
+
+    // Form handling with Formspree
+    const form = document.getElementById('supportForm');
+    const statusDiv = document.getElementById('formStatus');
+
+    if (form) {
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            statusDiv.className = 'form-status';
+            statusDiv.style.display = 'none';
+            
+            const submitBtn = form.querySelector('.btn-submit');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Submitting...';
+            submitBtn.disabled = true;
+
+            try {
+                const formData = new FormData(form);
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    statusDiv.innerHTML = '<i class="fas fa-check-circle"></i> Thank you — your report has been submitted successfully. Our technical team will review it and respond if needed.';
+                    statusDiv.className = 'form-status success';
+                    form.reset();
+                    
+                    // Optional: scroll to success message
+                    statusDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    const errorData = await response.json();
+                    statusDiv.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Submission failed: ${errorData.error || 'Please try again later.'}`;
+                    statusDiv.className = 'form-status error';
+                }
+            } catch (error) {
+                statusDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Network error. Please check your connection and try again.';
+                statusDiv.className = 'form-status error';
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                if (statusDiv.classList.contains('success')) {
+                    setTimeout(() => {
+                        statusDiv.style.display = 'none';
+                    }, 8000);
+                }
+            }
+        });
+    }
+
+    // Console reminder
+    console.log('📌 Website Support System Active | Technical reports routed to: ronnie.techsupport@gmail.com');
+</script>
+</body>
+</html>

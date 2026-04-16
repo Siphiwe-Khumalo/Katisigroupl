@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>KATISI GROUP | About – Corporate Structure & Expertise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F9FAFE;
+            color: #1A2C3E;
+            line-height: 1.4;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        :root {
+            --navy: #0A2647;
+            --navy-soft: #1E3A5F;
+            --gold: #C6A43F;
+            --gold-dark: #A8872E;
+            --teal: #2D8F7A;
+            --teal-light: #E6F4F0;
+            --grey-bg: #F8F9FC;
+            --white: #FFFFFF;
+            --text-dark: #1A2C3E;
+            --text-medium: #5B6E8C;
+            --border: #EDF2F7;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--navy);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 42px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            transition: 0.2s;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--navy);
+        }
+
+        .page-header {
+            background: var(--white);
+            padding: 64px 0 48px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--navy);
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+
+        .page-header .subhead {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-light {
+            background: var(--white);
+        }
+
+        .section-grey {
+            background: var(--grey-bg);
+        }
+
+        .section-title {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+            display: inline-block;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 3px;
+        }
+
+        .overview-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+            max-width: 850px;
+            margin-top: 24px;
+        }
+
+        .vision-mission-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            margin-top: 32px;
+        }
+
+        .vm-card {
+            background: var(--white);
+            padding: 36px 32px;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            transition: all 0.25s;
+        }
+
+        .vm-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .vm-icon {
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .vm-card h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 16px;
+        }
+
+        .vm-card p {
+            font-size: 0.95rem;
+            line-height: 1.55;
+            color: var(--text-medium);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 32px;
+            margin-top: 32px;
+        }
+
+        .value-card {
+            background: var(--white);
+            text-align: center;
+            padding: 32px 20px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            transition: 0.2s;
+        }
+
+        .value-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+        }
+
+        .value-card i {
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+
+        .value-card h4 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .value-card p {
+            font-size: 0.8rem;
+            color: var(--text-medium);
+        }
+
+        .structure-wrapper {
+            background: var(--white);
+            border-radius: 28px;
+            padding: 48px 40px;
+            border: 1px solid var(--border);
+            margin-top: 32px;
+        }
+
+        .holding-company {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .holding-badge {
+            background: var(--navy);
+            color: white;
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(10, 38, 71, 0.1);
+        }
+
+        .ownership-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--navy);
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 30px;
+            margin-top: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .subsidiaries-structure {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 24px;
+        }
+
+        .structure-card {
+            flex: 1;
+            min-width: 220px;
+            background: var(--grey-bg);
+            border-radius: 20px;
+            padding: 28px 20px;
+            text-align: center;
+            border-top: 4px solid;
+            transition: 0.2s;
+        }
+
+        .structure-card:hover {
+            transform: translateY(-5px);
+            background: var(--white);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+        }
+
+        .structure-card h4 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin: 16px 0 8px;
+            color: var(--navy);
+        }
+
+        .structure-card p {
+            font-size: 0.8rem;
+            color: var(--text-medium);
+        }
+
+        .border-navy { border-top-color: var(--navy); }
+        .border-teal { border-top-color: var(--teal); }
+        .border-gold { border-top-color: var(--gold); }
+
+        .structure-icon {
+            font-size: 2rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 32px;
+        }
+
+        .service-item {
+            background: var(--white);
+            padding: 32px 28px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            transition: 0.2s;
+        }
+
+        .service-item:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .service-item i {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+
+        .service-item h4 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+
+        .service-item p {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            line-height: 1.55;
+        }
+
+        .closing-section {
+            text-align: center;
+            background: linear-gradient(115deg, var(--navy) 0%, var(--navy-soft) 100%);
+            border-radius: 28px;
+            padding: 64px 48px;
+            margin: 40px auto 80px;
+            color: white;
+        }
+
+        .closing-section h3 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .closing-section p {
+            font-size: 1rem;
+            opacity: 0.9;
+            max-width: 680px;
+            margin: 0 auto 20px;
+        }
+
+        .credibility-line {
+            display: inline-block;
+            background: rgba(255,255,255,0.12);
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-bottom: 28px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-group-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-cta {
+            background-color: var(--gold);
+            color: var(--navy);
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-weight: 800;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .btn-cta:hover {
+            background-color: var(--gold-dark);
+            transform: scale(1.02);
+            color: white;
+        }
+
+        .btn-outline-light {
+            background: transparent;
+            border: 1.5px solid var(--gold);
+            color: var(--gold);
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-weight: 800;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .btn-outline-light:hover {
+            background: rgba(212, 175, 55, 0.15);
+            transform: scale(1.02);
+            color: white;
+            border-color: white;
+        }
+
+        .footer {
+            background: var(--navy);
+            color: #CDD9ED;
+            padding: 48px 0 24px;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .footer-brand h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .footer-brand p {
+            font-size: 0.85rem;
+            color: #9AAEC5;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #E0E8F5;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-contact p {
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            color: #E0E8F5;
+        }
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 32px;
+    margin-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.75rem;
+    color: #9AAEC5;
+}
+
+.footer-bottom p {
+    margin: 4px 0; /* keeps everything evenly spaced */
+}
+
+.footer-bottom .credit {
+    font-size: 0.7rem;
+    opacity: 0.7;
+}
+
+.footer-bottom .support {
+    font-size: 0.7rem;
+    opacity: 0.85;
+}
+
+/* Fix link alignment */
+.footer-bottom a {
+    color: #D4A017;
+    text-decoration: none;
+    display: inline; /* keeps it aligned with text */
+}
+
+.footer-bottom a:hover {
+    text-decoration: underline;
+}
+
+        @media (max-width: 900px) {
+            .page-header h1 { font-size: 2.2rem; }
+            .section-title { font-size: 1.6rem; }
+            .vision-mission-grid { grid-template-columns: 1fr; gap: 24px; }
+            .holding-badge { font-size: 1rem; padding: 8px 24px; }
+            .closing-section h3 { font-size: 1.5rem; }
+            .section { padding: 60px 0; }
+        }
+
+        @media (max-width: 780px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                background: var(--white);
+                width: 75%;
+                height: calc(100vh - 70px);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 40px 28px;
+                gap: 28px;
+                box-shadow: 8px 0 28px rgba(0,0,0,0.08);
+                transition: left 0.3s ease;
+                z-index: 999;
+            }
+            .nav-links.active { left: 0; }
+            .menu-toggle { display: block; }
+            .structure-wrapper { padding: 32px 20px; }
+            .subsidiaries-structure { flex-direction: column; align-items: stretch; }
+            .closing-section { padding: 40px 24px; margin: 20px auto 60px; }
+            .section { padding: 48px 0; }
+            .btn-group-cta { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">KATISI<span> GROUP</span></a>
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="subsidiaries.html">Subsidiaries</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="portfolio.html">Portfolio</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="support.html">Website Support</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <section class="page-header">
+        <div class="container">
+            <h1>About KATISI GROUP</h1>
+            <div class="subhead">Built on structure. Driven by impact.</div>
+        </div>
+    </section>
+
+    <div class="section section-light">
+        <div class="container">
+            <h2 class="section-title">Company Overview</h2>
+            <p class="overview-text">KATISI GROUP is a diversified business group operating under one umbrella structure, delivering specialised services across construction, logistics, and investment funding. The group is built to provide integrated solutions that support infrastructure development, business growth, and efficient service delivery.</p>
+            <p class="overview-text" style="margin-top: 20px;">With a strong foundation in project execution, supply chain management, and financial backing, we serve government tenders, corporate partners, and institutional investors seeking reliable, structured, and scalable partnerships.</p>
+        </div>
+    </div>
+
+    <div class="section section-grey">
+        <div class="container">
+            <div class="vision-mission-grid">
+                <div class="vm-card">
+                    <div class="vm-icon"><i class="fas fa-eye"></i></div>
+                    <h3>Vision</h3>
+                    <p>To become a leading multi-sector group delivering reliable and scalable solutions across Africa, driving economic growth through excellence in construction, logistics, and strategic investment.</p>
+                </div>
+                <div class="vm-card">
+                    <div class="vm-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>Mission</h3>
+                    <p>To provide efficient, structured, and professional services through our subsidiaries, ensuring quality delivery in construction, logistics, and financial support — creating long-term value for stakeholders.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section section-light">
+        <div class="container">
+            <h2 class="section-title">Core Values</h2>
+            <div class="values-grid">
+                <div class="value-card"><i class="fas fa-handshake"></i><h4>Integrity</h4><p>Transparent, ethical business conduct</p></div>
+                <div class="value-card"><i class="fas fa-chart-line"></i><h4>Reliability</h4><p>Consistent delivery, on time</p></div>
+                <div class="value-card"><i class="fas fa-tachometer-alt"></i><h4>Efficiency</h4><p>Optimised processes & execution</p></div>
+                <div class="value-card"><i class="fas fa-lightbulb"></i><h4>Innovation</h4><p>Modern solutions for complex challenges</p></div>
+                <div class="value-card"><i class="fas fa-clipboard-list"></i><h4>Accountability</h4><p>Full ownership of results</p></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section section-grey">
+        <div class="container">
+            <h2 class="section-title">Group Structure</h2>
+            <div class="structure-wrapper">
+                <div class="holding-company">
+                    <div class="holding-badge"><i class="fas fa-building" style="margin-right: 8px;"></i> KATISI GROUP (Holding Company)</div>
+                    <div class="ownership-badge"><i class="fas fa-crown"></i> 100% Black-Owned | Female-Led</div>
+                </div>
+                <div class="subsidiaries-structure">
+                    <div class="structure-card border-navy">
+                        <div class="structure-icon"><i class="fas fa-hard-hat"></i></div>
+                        <h4>Lady Katisi</h4>
+                        <p>Supply & Construction</p>
+                        <span style="font-size: 0.7rem; color: var(--text-medium);">Infrastructure · Building · Tenders</span>
+                    </div>
+                    <div class="structure-card border-teal">
+                        <div class="structure-icon"><i class="fas fa-truck-fast"></i></div>
+                        <h4>Katisi Logistics</h4>
+                        <p>Transport & Logistics</p>
+                        <span style="font-size: 0.7rem; color: var(--text-medium);">Freight · Supply Chain · Distribution</span>
+                    </div>
+                    <div class="structure-card border-gold">
+                        <div class="structure-icon"><i class="fas fa-chart-line"></i></div>
+                        <h4>Roshal Investment (RIF)</h4>
+                        <p>Funding & Financing</p>
+                        <span style="font-size: 0.7rem; color: var(--text-medium);">Tender Finance · Business Capital</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section section-light">
+        <div class="container">
+            <h2 class="section-title">What We Do</h2>
+            <div class="services-grid">
+                <div class="service-item">
+                    <i class="fas fa-drafting-compass"></i>
+                    <h4>Construction & Infrastructure</h4>
+                    <p>Building construction, renovations, healthcare facilities, public works, and material supply — delivered with precision, compliance, and tender-ready execution.</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-truck-ramp-box"></i>
+                    <h4>Logistics & Supply Chain</h4>
+                    <p>Freight transport, last-mile delivery, supply chain coordination, and distribution solutions for national and regional clients across industries.</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h4>Tender & Investment Funding</h4>
+                    <p>Project financing, tender bid support, business growth capital, and investment facilitation for emerging and established enterprises.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="closing-section">
+            <div class="credibility-line"><i class="fas fa-check-circle"></i> Trusted by government & corporate clients</div>
+            <h3>We are committed to building sustainable solutions that drive progress and create long-term value.</h3>
+            <p>Partner with KATISI GROUP for structured execution, financial backing, and reliable delivery across sectors.</p>
+            <div class="btn-group-cta">
+                <a href="contact.html" class="btn-cta">Contact Us <i class="fas fa-arrow-right"></i></a>
+                <a href="company-profile.pdf" class="btn-outline-light" download>
+                    <i class="fas fa-download"></i> Download Company Profile
+                </a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <h2>KATISI GROUP</h2>
+            <p>One Umbrella. Multiple Solutions.</p>
+        </div>
+        <div class="footer-links">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="subsidiaries.html">Subsidiaries</a>
+<a href="services.html">Services</a>
+<a href="portfolio.html">Portfolio</a>
+<a href="contact.html">Contact</a>
+<a href="support.html">Website Support</a>
+<a href="privacy.html">Privacy Policy</a>
+        </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+    <div class="footer-bottom">
+    <p>© 2026 KATISI GROUP. All Rights Reserved.</p>
+    <p class="credit">Designed & Developed by Ronnie</p>
+    <p class="support">
+        Website Support: 
+        <a href="mailto:ronnie.techsupport@gmail.com">ronnie.techsupport@gmail.com</a>
+    </p>
+    </div>
+</footer>
+
+<script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (menuToggle) {
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = menuToggle.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    }
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            const icon = menuToggle?.querySelector('i');
+            if (icon) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    });
+</script>
+</body>
+</html>
